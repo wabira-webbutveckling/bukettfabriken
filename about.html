@@ -27,13 +27,14 @@
     <title>Bukettfabriken | Om</title>
 </head>
 <body class="d-flex flex-column min-vh-100">
+    <a href="#main-content" class="skip-link">Hoppa till innehåll</a>
 
 <main class="background d-flex justify-content-center align-items-center">
    <div class="wrapper">
 
       <!-- Navigation -->
             <nav class="navbar navbar-expand-lg navbar-light px-lg-5 mt-lg-3">
-                <div class="container py-lg-2">
+                <div class="container ps-0 pe-0">
                     <a class="navbar-brand fw-semibold d-flex align-items-center gap-2 " href="index.html">
                         Bukettfabriken
                     </a>
@@ -45,8 +46,9 @@
 
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Hem</a></li>
                             <li class="nav-item"><a class="nav-link" href="services.html">Tjänster</a></li>
-                            <li class="nav-item"><a class="nav-link" href="about.html">Om</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="about.html">Om</a></li>
                             <li class="nav-item"><a class="nav-link" href="gallery.html">Galleri</a></li>
                             <li class="nav-item"><a class="nav-link" href="contact.html">Kontakt</a></li>
 
@@ -58,7 +60,7 @@
                 </div>
             </nav>
 <!-- CONTENT -->
-    <section class="about-page">
+    <section class="about-page" id="main-content">
       <div class="container">
 
         <!-- Story + Image -->
@@ -66,7 +68,7 @@
 
           <div class="col-lg-7 fade-in-up">
                   <h1 class="mb-2">Om Bukettfabriken</h1>
-              <h3 class="mb-2">Vår idé</h3>
+              <h2 class="mb-2">Vår idé</h2>
               <p class="mb-3 opacity-90">
                 Bukettfabriken startade ur en enkel tanke: blommor ska kännas — inte massproduceras.
                 Vi binder varje bukett för hand och låter form, doft och säsong styra uttrycket.
@@ -133,10 +135,27 @@
             </article>
           </div>
         </div>
+
+        <!-- CTA -->
+        <div class="row px-5 mt-4 mb-5 fade-in-up">
+          <div class="col">
+            <div class="story-card d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+              <div>
+                <h4 class="mb-1">Redo att beställa?</h4>
+                <p class="mb-0 opacity-90">Berätta tillfälle och önskad känsla — vi binder resten.</p>
+              </div>
+              <div class="d-flex gap-3 flex-shrink-0">
+                <a href="contact.html" class="btn custom-btn">Beställ bukett</a>
+                <a href="services.html" class="btn custom-btn-light">Se tjänster</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
-         <footer class="footer mt-5">
+         <footer class="footer">
                 <div class="footer-inner">
                     <span class="footer-brand">Bukettfabriken</span>
 

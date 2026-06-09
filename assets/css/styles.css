@@ -12,24 +12,32 @@ body {
 }
 
 .background {
-    min-height: 100vh;
+    min-height: 100svh;
     background-image: url(../images/background.jpg);
     background-size: cover;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
 }
 
+/* Card fills the screen with a constant 20px gap on every side: it
+   grows to at least the available height (flex-grow) but is also free
+   to grow taller than the screen for long pages, so the page itself
+   scrolls as one normal unit — no hidden/internal scroll areas. */
 .wrapper {
-    height: 90vh;
-    width: 90%;
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
     background: rgba(255, 255, 255, 0.52);
     border-radius: 18px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, .14);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(255, 255, 255, 0.55);
-    overflow-y: auto;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
 }
+
 
 .custom-btn {
     background: var(--accent);
@@ -40,6 +48,8 @@ body {
     border: 1px solid rgba(255, 255, 255, .25);
     box-shadow: 0 14px 30px rgba(149, 62, 30, .18);
     transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    white-space: normal;
+    word-break: break-word;
 }
 
 .custom-btn:hover {
@@ -57,6 +67,8 @@ body {
     padding: 10px 18px;
     font-weight: 600;
     transition: transform .18s ease, background .18s ease;
+    white-space: normal;
+    word-break: break-word;
 }
 
 .custom-btn-light:hover {
@@ -89,6 +101,23 @@ nav {
 .navbar .nav-link:hover {
     opacity: 1;
     transform: translateY(-1px);
+}
+
+.navbar .nav-link.active {
+    opacity: 1;
+    position: relative;
+}
+
+.navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 2px;
+    background: rgba(58, 72, 57, 0.35);
+    border-radius: 999px;
 }
 
 .nav-btn {
@@ -196,12 +225,42 @@ nav {
 }
 
 /* ---- Gallery page ---- */
-#gallery {
-    min-height: 500px;
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
 }
 
-#gallery img {
-    height: 390px;
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, .50);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .18);
+    height: 260px;
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.gallery-item--wide {
+    grid-column: span 2;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+    transition: transform .35s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, .22);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
 }
 
 /* ---- Services page ---- */
@@ -482,8 +541,93 @@ nav {
     border-color: rgba(113, 93, 64, .18);
 }
 
+/* ---- HOME PAGE: How it works & Services teaser ---- */
+.how-it-works,
+.services-teaser {
+    border-top: 1px solid rgba(53, 39, 24, .08);
+}
+
+.section-title {
+    font-weight: 700;
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+}
+
+.step-card {
+    background: rgba(255, 255, 255, .52);
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 18px;
+    padding: 28px 20px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .10);
+    height: 100%;
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, .14);
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+}
+
+.step-icon {
+    font-size: 28px;
+    color: var(--accent);
+    display: block;
+}
+
+.step-text {
+    opacity: .88;
+    line-height: 1.55;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+/* ---- Accessibility ---- */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 12px;
+    z-index: 9999;
+    padding: 10px 18px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 0 0 12px 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top .15s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.custom-btn:focus-visible,
+.custom-btn-light:focus-visible,
+.nav-btn:focus-visible {
+    border-radius: 999px;
+}
+
 /* ---- Footer ---- */
 .footer {
+    margin-top: auto;
     padding: 16px 0 18px;
     border-top: 1px solid rgba(53, 39, 24, .12);
 }
@@ -626,11 +770,34 @@ nav {
         height: 260px;
     }
 
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
     .mini-stats {
         grid-template-columns: 1fr;
     }
 
     .footer {
         border-top: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item--wide {
+        grid-column: span 1;
+    }
+
+    .mini-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-btn,
+    .custom-btn-light {
+        min-height: 44px;
     }
 }
